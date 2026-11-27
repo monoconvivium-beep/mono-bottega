@@ -164,7 +164,7 @@ window.MONO_APERTURA = {
      {quando}      sabato 14 novembre 2026
      {dalle} {alle}   16:00 / 21:00
      {primigiorni} Sabato 14 novembre 16:00–21:00. Domenica 15 ...
-     {orari}       Lunedi' 17:30–21:30. Martedi'–sabato ...
+     {orari}       Lunedi' chiuso. Martedi'–sabato 12:00–21:00 ...
    Se l'apertura slitta si sposta DATA e TUTTE queste frasi la seguono.
 
    ⚠️ Quello che resta scritto dentro le pagine e' la versione "prima":
@@ -255,19 +255,30 @@ window.MONO_ORARI = {
      tornare qui a cancellare niente.
      La riga "Dal 16 novembre" NON e' scritta a mano: e' il giorno dopo
      l'ultima data qui sotto. */
-  speciali: [
-    { data: "2026-11-14", giorni: "Sabato 14 novembre", breve: "Sab 14", fasce: "16:00–21:00" },
-    { data: "2026-11-15", giorni: "Domenica 15 novembre", breve: "Dom 15", fasce: "11:00–14:00" }
-  ],
+  /* 27/11/2026: i due giorni dell'inaugurazione sono passati — si nascondevano
+     già da soli dal 16, qui li ho tolti perché non servono più. Se un giorno
+     serve un orario fuori dal normale (una festa, una chiusura, un giorno
+     di sola cucina) si rimette una riga qui, con la sua `data`: appare e poi
+     sparisce da sola. */
+  speciali: [],
   titoloSpeciali: "I primi due giorni",
 
   /* `breve` serve SOLO alla riga stretta del cartellone in home, dove
      tre giorni per esteso non ci starebbero. Gli orari veri (`fasce`)
      sono scritti una volta sola: la forma corta accorcia i GIORNI, mai
      le ore. */
+  /* 🕐 27/11/2026 — ORARI DEFINITIVI (suoi): lunedì CHIUSO · da martedì a
+     sabato ORARIO CONTINUATO 12:00–21:00 · domenica solo a pranzo, 11:00–14:00
+     (la domenica sera si chiude).
+     Prima erano: lunedì 17:30–21:30 e martedì–sabato spezzato
+     11:00–14:00 + 17:30–21:30.
+     ⚠️ Si scrivono SOLO qui: home, Contatti e Dove siamo li leggono da questa
+     lista, e la frase «Quando siete aperti?» pure. Dentro le pagine resta la
+     copia di riserva per chi ha JavaScript spento: se cambi qui, cambia anche
+     quella (è scritta in index.html, contatti/ e dove-siamo/). */
   righe: [
-    { giorni: "Lunedì", breve: "Lun", fasce: "17:30–21:30" },
-    { giorni: "Martedì–sabato", breve: "Mar–Sab", fasce: "11:00–14:00 e 17:30–21:30" },
+    { giorni: "Lunedì", breve: "Lun", fasce: "chiuso" },
+    { giorni: "Martedì–sabato", breve: "Mar–Sab", fasce: "12:00–21:00" },
     { giorni: "Domenica", breve: "Dom", fasce: "11:00–14:00" }
   ]
 };
