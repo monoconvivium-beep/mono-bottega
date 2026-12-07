@@ -148,9 +148,29 @@
     }
   }
 
+  /* ── I link che in inglese portano altrove ───────────────────────────────
+     Il tasto «Menu» apre la carta: in italiano il PDF impaginato, in inglese
+     la pagina tradotta `/menu-en/`. Senza questo, un inglese premeva Menu e
+     si trovava un PDF in italiano — ed era il motivo per cui l'inglese
+     serviva. In italiano il link torna quello di prima. */
+  var LINK_EN = { "/carta/": "/menu-en/" };
+  function scambiaLink() {
+    var a = document.getElementsByTagName("a");
+    for (var i = 0; i < a.length; i++) {
+      var h = a[i].getAttribute("href");
+      if (lingua === "en") {
+        if (h && LINK_EN[h]) { a[i].__monoHref = h; a[i].setAttribute("href", LINK_EN[h]); }
+      } else if (a[i].__monoHref) {
+        a[i].setAttribute("href", a[i].__monoHref);
+        a[i].__monoHref = null;
+      }
+    }
+  }
+
   function applica() {
     if (!document.body) return;
     visita(document.body);
+    scambiaLink();
 
     /* Il titolo della finestra e la lingua dichiarata della pagina. */
     if (lingua === "en") {
