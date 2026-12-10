@@ -42,13 +42,13 @@
          di piu' rubava la corsia a quella giusta. 36 kB invece di 92. -->
     <link rel="preload" as="image" href="assets/cinematic/web/mono-01-fuoco-ravioli-poster.webp" fetchpriority="high" type="image/webp">
     <script>document.documentElement.classList.add("has-js");</script>
-    <link rel="stylesheet" href="mono-fonts.css?v=20261207-inglese-v104">
-    <link rel="stylesheet" href="mono-colors.css?v=20261207-inglese-v104">
-    <link rel="stylesheet" href="styles.css?v=20261207-inglese-v104">
-<link rel="stylesheet" href="experience.css?v=20261207-inglese-v104">
-<link rel="stylesheet" href="mono-engineering.css?v=20261207-inglese-v104">
-    <link rel="stylesheet" href="mono-enhance.css?v=20261207-inglese-v104">
-    <link rel="stylesheet" href="mono-dark-home.css?v=20261207-inglese-v104">
+    <link rel="stylesheet" href="mono-fonts.css?v=20261210-feste-v105">
+    <link rel="stylesheet" href="mono-colors.css?v=20261210-feste-v105">
+    <link rel="stylesheet" href="styles.css?v=20261210-feste-v105">
+<link rel="stylesheet" href="experience.css?v=20261210-feste-v105">
+<link rel="stylesheet" href="mono-engineering.css?v=20261210-feste-v105">
+    <link rel="stylesheet" href="mono-enhance.css?v=20261210-feste-v105">
+    <link rel="stylesheet" href="mono-dark-home.css?v=20261210-feste-v105">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -200,8 +200,8 @@
         ]
       }
     </script>
-      <script defer src="mono-enhance.js?v=20261207-inglese-v104"></script>
-      <script src="mono-config.js?v=20261207-inglese-v104"></script>
+      <script defer src="mono-enhance.js?v=20261210-feste-v105"></script>
+      <script src="mono-config.js?v=20261210-feste-v105"></script>
 </head>
   <body class="mono-world home-page mono-dark-home" data-mono-world="home">
     <a class="skip-link" href="#main">Vai al contenuto</a>
@@ -226,6 +226,260 @@
     </header>
 
     <main id="main">
+      <!-- 🎄 IL BANNER DELLE FESTE (10/12/2026) — sua richiesta.
+           E' il volantino A4 delle feste rifatto in HTML: stessi piatti,
+           stessi prezzi, stessi segni. L'A4 vero sta in pdf/feste-mono.pdf.
+           Sta SOPRA a tutto perche' e' la prima cosa da far vedere adesso;
+           per rimetterlo sotto al cartello basta spostare questo blocco.
+           ⚠️ SPARISCE DA SOLO dopo MONO_FESTE.fino (mono-config.js):
+           qui dentro non c'e' nessuna data da aggiornare a mano.
+           ⚠️ Le scritte in inglese stanno in mono-en.js, non qui. -->
+    <section class="mono-feste" data-mono-feste aria-labelledby="festeTitolo">
+      <div class="mono-feste__testata">
+        <p class="mono-feste__occhiello">Natale e Capodanno · una porzione alla volta</p>
+        <h2 class="mono-feste__titolo" id="festeTitolo">Le feste</h2>
+        <p class="mono-feste__sotto">da portare a casa</p>
+        <p class="mono-feste__prenota">Gradita la prenotazione</p>
+        <p class="mono-feste__ritiro">
+          <span class="feste-ritiro__et">Ritiro</span>
+          <span class="feste-ritiro__g"><strong>Natale</strong> <span>23 e 24 dicembre</span></span>
+          <span class="feste-ritiro__g"><strong>Capodanno</strong> <span>30 e 31 dicembre</span></span>
+        </p>
+        <p class="mono-feste__tasti">
+          <a class="mono-feste__tasto" data-feste-chiama href="contatti/" aria-label="Chiama la bottega per prenotare" data-track="feste_chiama" hidden>Chiama per prenotare</a>
+          <a class="mono-feste__tasto mono-feste__tasto--chiaro" href="pdf/feste-mono.pdf" target="_blank" rel="noopener" data-track="feste_pdf">Il volantino in PDF</a>
+        </p>
+      </div>
+      <div class="mono-feste__carta">
+        <div class="mono-feste__colonna">
+          <section class="feste-gruppo">
+            <div class="feste-gruppo__testa">
+              <h3 class="feste-gruppo__nome">Semplice. Buono. MONO.</h3>
+              <p class="feste-legenda"><span aria-hidden="true">★</span> <span>i più richiesti</span></p>
+            </div>
+            <div class="feste-blocco">
+              <p class="feste-blocco__testa">
+                <span class="feste-bolla feste-bolla--rossa">5€</span>
+                <span class="feste-blocco__et">Antipasti delle feste</span>
+                <span class="feste-blocco__nota">· <span>per mono</span></span>
+              </p>
+              <ul class="feste-lista">
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Insalata russa classica</span> <em class="feste-veg feste-veg--vegetariano">vegetariano</em> <span class="feste-stella" aria-label="tra i più richiesti">★</span></span>
+                  <span class="feste-voce__desc">la ricetta di sempre</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Insalata russa con tonno</span></span>
+                  <span class="feste-voce__desc">la classica, con il tonno</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Vitello tonnato</span> <span class="feste-stella" aria-label="tra i più richiesti">★</span></span>
+                  <span class="feste-voce__desc">salsa tradizionalmente moderna</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Baccalà mantecato*</span></span>
+                  <span class="feste-voce__desc">montato a mano con olio EVO</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Sformato di zucca</span> <em class="feste-veg feste-veg--vegetariano">vegetariano</em></span>
+                  <span class="feste-voce__desc">zucca violina, fonduta di Parmigiano Reggiano</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Giardiniera piemontese contadina</span> <em class="feste-veg feste-veg--vegano">vegano</em> <span class="feste-stella" aria-label="tra i più richiesti">★</span></span>
+                  <span class="feste-voce__desc">verdure, pomodoro, agrodolce</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Tomini all'aglio nero</span> <em class="feste-veg feste-veg--vegetariano">vegetariano</em></span>
+                  <span class="feste-voce__desc">4 tomini, olio EVO, prezzemolo e aglio nero</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Cocktail di gamberi*</span></span>
+                  <span class="feste-voce__desc">salsa rosa, come nelle feste di una volta</span>
+                </li>
+              </ul>
+            </div>
+            <div class="feste-blocco">
+              <p class="feste-blocco__testa">
+                <span class="feste-bolla feste-bolla--oro">10€</span>
+                <span class="feste-blocco__et">Piatti delle feste</span>
+                <span class="feste-blocco__nota">· <span>per mono</span></span>
+              </p>
+              <ul class="feste-lista">
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Cipolla fondente cotta al sale</span> <span class="feste-stella" aria-label="tra i più richiesti">★</span></span>
+                  <span class="feste-voce__desc">con salsiccia, verza e toma piemontese</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Guancia di maiale brasata al Barbera</span> <span class="feste-stella" aria-label="tra i più richiesti">★</span></span>
+                  <span class="feste-voce__desc">cotta per ore fino a sfaldarsi</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Arrosto della vena al Nebbiolo</span> <span class="feste-stella" aria-label="tra i più richiesti">★</span></span>
+                  <span class="feste-voce__desc">con il suo fondo</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Insalatina di mare*</span></span>
+                  <span class="feste-voce__desc">da gustare fredda o tiepida</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Polipetti affogati alla mediterranea*</span></span>
+                  <span class="feste-voce__desc">in umido, pomodoro, olive, patate e botaniche</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section class="feste-gruppo">
+            <h3 class="feste-gruppo__nome">Mordi e festeggia</h3>
+            <div class="feste-blocco">
+              <p class="feste-blocco__testa">
+                <span class="feste-bolla feste-bolla--rossa">4,30€</span>
+                <span class="feste-blocco__et">Sfizi artigianali</span>
+                <span class="feste-blocco__nota">· <span>cad.</span></span>
+              </p>
+              <p class="feste-sotto">Arancini</p>
+              <ul class="feste-griglia">
+                <li>Ragù</li>
+                <li>Spinaci</li>
+                <li>Prosciutto e formaggio</li>
+                <li>'Nduja</li>
+              </ul>
+              <p class="feste-sotto">Panzerotti</p>
+              <ul class="feste-griglia">
+                <li>Pomodoro e mozzarella</li>
+                <li>Pomodoro, cotto e mozzarella</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+        <div class="mono-feste__colonna">
+          <section class="feste-gruppo">
+            <h3 class="feste-gruppo__nome">Carbo Diem</h3>
+            <div class="feste-blocco">
+              <p class="feste-blocco__testa">
+                <span class="feste-bolla feste-bolla--rossa">9€</span>
+                <span class="feste-blocco__et">Dal forno</span>
+                <span class="feste-blocco__nota">· <span>cad.</span></span>
+              </p>
+              <ul class="feste-lista">
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Lasagna</span></span>
+                  <span class="feste-voce__desc">al ragù bolognese</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Pasta al gratin*</span> <em class="feste-veg feste-veg--vegetariano">vegetariano</em></span>
+                  <span class="feste-voce__desc">zucca violina, castagne e toma</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Parmigiana di melanzane</span> <em class="feste-veg feste-veg--vegetariano">vegetariano</em></span>
+                  <span class="feste-voce__desc">al forno, con provola</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section class="feste-gruppo">
+            <h3 class="feste-gruppo__nome">Scarpetta <span class="feste-gruppo__coda">by MONO</span></h3>
+            <div class="feste-blocco">
+              <p class="feste-blocco__testa">
+                <span class="feste-bolla feste-bolla--oro">8€</span>
+                <span class="feste-blocco__et">I nostri sughi</span>
+                <span class="feste-blocco__nota">· <span>vaso 200 ml</span></span>
+              </p>
+              <ul class="feste-griglia">
+                <li>Ragù bolognese</li>
+                <li>Porri e salsiccia</li>
+                <li>Funghi</li>
+                <li>Sugo d'arrosto <em class="feste-evidenza">concentrato</em></li>
+              </ul>
+              <p class="feste-extra">
+                <span class="feste-voce__nome">Pomodoro Monoblend</span>
+                <em class="feste-veg feste-veg--vegano">vegano</em>
+                <span class="feste-extra__prezzo">7€</span>
+              </p>
+            </div>
+          </section>
+          <section class="feste-gruppo">
+            <h3 class="feste-gruppo__nome">Natura</h3>
+            <div class="feste-blocco">
+              <p class="feste-blocco__testa">
+                <span class="feste-bolla feste-bolla--oro">7€</span>
+                <span class="feste-blocco__et">Zuppa</span>
+                <span class="feste-blocco__nota">· <span>cad.</span></span>
+              </p>
+              <ul class="feste-lista">
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Vellutata di zucca</span> <em class="feste-veg feste-veg--vegano">vegano</em></span>
+                  <span class="feste-voce__desc">zucca violina, montata con olio EVO</span>
+                </li>
+              </ul>
+            </div>
+            <div class="feste-blocco">
+              <p class="feste-blocco__testa">
+                <span class="feste-bolla feste-bolla--oro">4€</span>
+                <span class="feste-blocco__et">Verdure</span>
+                <span class="feste-blocco__nota">· <span>cad.</span></span>
+              </p>
+              <ul class="feste-lista">
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Caponata di melanzane</span> <em class="feste-veg feste-veg--vegano">vegano</em></span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Patate al forno</span> <em class="feste-veg feste-veg--vegano">vegano</em></span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Ratatouille di verdure</span> <em class="feste-veg feste-veg--vegano">vegano</em></span>
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section class="feste-gruppo">
+            <h3 class="feste-gruppo__nome">Un dolcino?</h3>
+            <div class="feste-blocco">
+              <p class="feste-blocco__testa">
+                <span class="feste-bolla feste-bolla--oro">4€</span>
+                <span class="feste-blocco__et">Al cucchiaio</span>
+                <span class="feste-blocco__nota">· <span>cad.</span></span>
+              </p>
+              <ul class="feste-lista">
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Bunet</span> <em class="feste-veg feste-veg--vegetariano">vegetariano</em></span>
+                  <span class="feste-voce__desc">cacao, amaretti, rum</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Panna cotta</span></span>
+                  <span class="feste-voce__desc">un velo di caramello</span>
+                </li>
+              </ul>
+            </div>
+            <div class="feste-blocco">
+              <p class="feste-blocco__testa">
+                <span class="feste-bolla feste-bolla--rossa">5€</span>
+                <span class="feste-blocco__et">Dolci della casa</span>
+                <span class="feste-blocco__nota">· <span>cad.</span></span>
+              </p>
+              <ul class="feste-lista">
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Babà</span> <em class="feste-veg feste-veg--vegetariano">vegetariano</em></span>
+                  <span class="feste-voce__desc">bagnato al rum</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Tarte Tatin</span> <em class="feste-veg feste-veg--vegetariano">vegetariano</em></span>
+                  <span class="feste-voce__desc">mele caramellate</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Torta al gianduia</span> <em class="feste-veg feste-veg--vegetariano">vegetariano</em></span>
+                  <span class="feste-voce__desc">metà soufflé, metà torta</span>
+                </li>
+                <li class="feste-voce">
+                  <span class="feste-voce__riga"><span class="feste-voce__nome">Torta di nocciole</span> <em class="feste-veg feste-veg--vegetariano">vegetariano</em></span>
+                  <span class="feste-voce__desc">100% farina di nocciole</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+      <p class="mono-feste__nota">* congelato o surgelato all'origine · Allergeni: chiedi al banco (Reg. UE 1169/2011)</p>
+    </section>
       <!-- IL CARTELLO DELL'APERTURA (24/10/2026, scelto da lui fra tre provini).
            Sta SOPRA al film e non sotto: il film tiene fermo lo scorrimento
            finche' suona, quindi un avviso messo sotto non lo vedrebbe nessuno
@@ -603,14 +857,14 @@
     </footer>
 
     <script>window.MONO_EXPERIENCE_OVERRIDES = { flags: { oPortal: false } };try{if(sessionStorage.getItem("monoCurtain")){sessionStorage.removeItem("monoCurtain");document.documentElement.classList.add("mono-curtain-cover");setTimeout(function(){document.documentElement.classList.remove("mono-curtain-cover");},1800);}}catch(e){}</script>
-    <script src="mono-experience-config.js?v=20261207-inglese-v104"></script>
-<script src="cinematic-assets.js?v=20261207-inglese-v104"></script>
-<script src="mono-cinematic.js?v=20261207-inglese-v104"></script>
-    <script src="mono-navigation.js?v=20261207-inglese-v104"></script>
-    <script src="mono-signature.js?v=20261207-inglese-v104"></script>
-    <script src="app.js?v=20261207-inglese-v104"></script>
-<script src="experience.js?v=20261207-inglese-v104"></script>
-    <script src="mono-en.js?v=20261207-inglese-v104"></script>
-    <script src="mono-lingua.js?v=20261207-inglese-v104"></script>
+    <script src="mono-experience-config.js?v=20261210-feste-v105"></script>
+<script src="cinematic-assets.js?v=20261210-feste-v105"></script>
+<script src="mono-cinematic.js?v=20261210-feste-v105"></script>
+    <script src="mono-navigation.js?v=20261210-feste-v105"></script>
+    <script src="mono-signature.js?v=20261210-feste-v105"></script>
+    <script src="app.js?v=20261210-feste-v105"></script>
+<script src="experience.js?v=20261210-feste-v105"></script>
+    <script src="mono-en.js?v=20261210-feste-v105"></script>
+    <script src="mono-lingua.js?v=20261210-feste-v105"></script>
   </body>
 </html>

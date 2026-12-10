@@ -62,6 +62,28 @@ window.MONO_TELEFONO = {
 };
 
 /* ------------------------------------------------------------
+   0-TER) 🎄 IL BANNER DELLE FESTE (10/12/2026)
+
+   Il menu delle feste sta in cima alla home, scritto per intero
+   nell'HTML (index.html, sezione `.mono-feste`). Qui c'e' una riga
+   sola, ed e' quella che conta:
+
+   `fino` = l'ULTIMO GIORNO in cui il banner si vede. Il giorno dopo
+   sparisce da solo, senza che nessuno debba ricordarsene. L'ultimo
+   ritiro e' il 31 dicembre, quindi dal 1° gennaio il banner non c'e'
+   piu'.
+
+   ⚠️ Per toglierlo prima: basta cambiare questa data (per esempio con
+   ieri) e il banner sparisce al primo caricamento. Per toglierlo
+   del tutto si cancella il blocco `.mono-feste` dalla home.
+   ⚠️ Il volantino A4 vero (quello stampato) sta in pdf/feste-mono.pdf
+   ed e' il tasto «Il volantino in PDF» del banner.
+   ------------------------------------------------------------ */
+window.MONO_FESTE = {
+  fino: "2026-12-31"
+};
+
+/* ------------------------------------------------------------
    0-QUATER) L'APERTURA — ⭐ L'INTERRUTTORE (29/7)
 
    COM'ERA E PERCHE' ERA PERICOLOSO

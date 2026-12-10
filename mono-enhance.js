@@ -275,6 +275,7 @@
     initFormEventi();
     initQrSblocco();
     initBadgeProdotti();
+    initFeste();
     initCartelloApertura();
     initOrari();
     initTesti();
@@ -935,6 +936,49 @@
       mese: "a " + MESI[d.getMonth()],
       mancano: Math.round((aMezzanotte(d) - aMezzanotte(new Date())) / 86400000)
     };
+  }
+
+  /* 🎄 IL BANNER DELLE FESTE (10/12/2026)
+
+     Il banner sta scritto per intero nell'HTML: senza JavaScript si vede
+     lo stesso, ed e' giusto cosi' - un menu che si legge non puo'
+     dipendere da niente. Qui dentro si fanno solo due cose:
+
+       1) LO SI SPEGNE QUANDO LE FESTE SONO FINITE. L'ultimo giorno e'
+          `MONO_FESTE.fino` in mono-config.js, non qui: il giorno dopo
+          il banner non c'e' piu' senza che nessuno debba ricordarsene.
+          ⚠️ Senza JavaScript il banner resta: in quel caso si cancella
+          il blocco dalla home. E' il male minore fra restare un giorno
+          di troppo e non farsi vedere da chi ha JS spento.
+       2) SI ACCENDE IL TASTO «Chiama per prenotare», col numero preso
+          dal PUNTO UNICO (MONO_TELEFONO). Nell'HTML il tasto nasce
+          `hidden` e senza numero: se il punto unico fosse vuoto resta
+          spento, perche' un tasto che chiama il nulla e' peggio di un
+          tasto che non c'e'. */
+  function initFeste() {
+    var sez = document.querySelector("[data-mono-feste]");
+    if (!sez) return;
+
+    var cfg = window.MONO_FESTE || {};
+    var fino = String(cfg.fino || "").trim();
+    /* Il giorno e' quello di ROMA, non quello del telefono di chi guarda:
+       un turista a New York vedrebbe il banner un giorno in piu' del
+       dovuto. `oggiARoma()` e' una SCRITTA anno-mese-giorno e si confronta
+       come tale: due date in quella forma si ordinano da sole, senza
+       inventare fusi orari.
+       ⚠️ Una data scritta male (per esempio "31/12") non spegne niente:
+       meglio un banner di troppo che un banner sparito per un refuso. */
+    if (/^\d{4}-\d{2}-\d{2}$/.test(fino) && oggiARoma() > fino) {
+      sez.remove();
+      return;
+    }
+
+    var tel = window.MONO_TELEFONO || {};
+    var chiama = sez.querySelector("[data-feste-chiama]");
+    if (chiama && tel.daChiamare) {
+      chiama.href = "tel:" + tel.daChiamare;
+      chiama.hidden = false;
+    }
   }
 
   /* IL CARTELLO GRANDE DELLA HOME (sua scelta fra tre provini, 24/10).

@@ -2501,3 +2501,396 @@ body.mono-dark-home .mono-cartello.is-aperto .mono-cartello__dove {
   }
 }
 
+/* ============================================================
+   🎄 IL BANNER DELLE FESTE — 10/12/2026
+
+   Chiesto da lui: «un banner gigante all'apertura del sito con questo
+   menu, cosi' com'e', in modo che la gente lo possa consultare».
+   E' il volantino A4 delle feste (MONO_Le_feste_A4_commerciale.pdf)
+   rifatto in HTML: stessi piatti, stessi prezzi, stessi segni, nessuna
+   parola inventata. L'A4 vero resta a un tocco in `pdf/feste-mono.pdf`.
+
+   ⚠️ PERCHE' NON UN'IMMAGINE DELL'A4: su un telefono un A4 intero e'
+   alto 5 px per riga, si legge solo pizzicando. In HTML si legge,
+   si traduce in inglese da solo e pesa 20 volte meno.
+
+   ⚠️ SI SPEGNE DA SOLO: `MONO_FESTE.fino` in mono-config.js e'
+   l'ultimo giorno in cui si vede (1/1 sparisce). Qui non c'e' nessuna
+   data scritta.
+
+   📐 Contrasti misurati, non stimati (su crema #FBF5EA):
+   crema su rosso 7,35 · titolo rosso 7,05 · descrizioni 5,45 ·
+   verde del vegano 4,78 · oro chiaro su rosso 5,18 (l'oro pieno
+   faceva 3,47: sotto la soglia per una scritta piccola, cambiato).
+   ============================================================ */
+body.mono-dark-home .mono-feste {
+  --f-rosso: #9e1b22;
+  --f-rosso-chiaro: #a02128;
+  --f-crema: #fbf5ea;
+  --f-oro: #d6a24e;
+  --f-oro-scuro: #8a6d2f;
+  --f-oro-chiaro: #ebce7c;
+  --f-inchiostro: #2e2b28;
+  --f-grigio: #6b6358;
+  --f-verde: #3e7a3a;
+  margin: 0;
+  background: var(--f-crema);
+  color: var(--f-inchiostro);
+  font-family: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  border-bottom: 1px solid rgba(46, 43, 40, 0.14);
+}
+
+/* ⚠️ LA RETE DI SICUREZZA DEI COLORI.
+   Il sito ha regole che colorano paragrafi, elenchi e <span> di crema
+   per il fondo scuro: dentro questo banner, che e' chiaro, facevano
+   sparire i nomi dei piatti (crema su crema). Qui si dice una volta
+   sola che dentro .mono-feste il colore lo decide il banner.
+   ⚠️ Per questo OGNI regola qui sotto parte da .mono-feste: cosi' pesa
+   piu' di questa rete, che altrimenti cancellerebbe i grigi e i verdi. */
+body.mono-dark-home .mono-feste p,
+body.mono-dark-home .mono-feste li,
+body.mono-dark-home .mono-feste span,
+body.mono-dark-home .mono-feste em,
+body.mono-dark-home .mono-feste strong,
+body.mono-dark-home .mono-feste h2,
+body.mono-dark-home .mono-feste h3 {
+  color: inherit;
+}
+
+/* ---- la testata rossa, come in cima al volantino ---- */
+body.mono-dark-home .mono-feste .mono-feste__testata {
+  position: relative;
+  text-align: center;
+  color: var(--f-crema);
+  background: radial-gradient(120% 150% at 50% 0%, #b4232c, #9e1b22 55%, #8a1119);
+  padding: clamp(26px, 4vw, 50px) clamp(18px, 5vw, 56px) clamp(32px, 4.2vw, 54px);
+}
+/* I festoni in fondo alla fascia rossa: la stessa smerlatura dell'A4,
+   fatta con un cerchio ripetuto invece che con un'immagine. */
+body.mono-dark-home .mono-feste .mono-feste__testata::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -13px;
+  height: 14px;
+  background: radial-gradient(circle at 14px 0, #8a1119 0 13px, rgba(0, 0, 0, 0) 13.5px) 0 0 / 28px 14px repeat-x;
+  pointer-events: none;
+}
+body.mono-dark-home .mono-feste .mono-feste__occhiello {
+  margin: 0 0 10px;
+  font-size: clamp(10.5px, 1.2vw, 12.5px);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+body.mono-dark-home .mono-feste .mono-feste__titolo {
+  margin: 0;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: clamp(44px, 8vw, 92px);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+body.mono-dark-home .mono-feste .mono-feste__sotto {
+  margin: 2px 0 16px;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(20px, 3vw, 34px);
+  color: var(--f-oro-chiaro);
+}
+body.mono-dark-home .mono-feste .mono-feste__prenota {
+  margin: 0 0 18px;
+  font-size: clamp(10.5px, 1.2vw, 12.5px);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--f-oro-chiaro);
+}
+body.mono-dark-home .mono-feste .mono-feste__ritiro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px 20px;
+  margin: 0 0 20px;
+  font-size: clamp(14px, 1.6vw, 17px);
+}
+body.mono-dark-home .mono-feste .mono-feste__ritiro strong {
+  color: var(--f-oro-chiaro);
+}
+body.mono-dark-home .mono-feste .feste-ritiro__et {
+  font-size: 0.78em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.86;
+}
+body.mono-dark-home .mono-feste .mono-feste__tasti {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+}
+body.mono-dark-home .mono-feste .mono-feste__tasto {
+  display: inline-block;
+  background: var(--f-oro);
+  color: #2a1a0c;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 160ms ease, background 160ms ease;
+}
+body.mono-dark-home .mono-feste .mono-feste__tasto:hover,
+body.mono-dark-home .mono-feste .mono-feste__tasto:focus-visible {
+  background: var(--f-oro-chiaro);
+  transform: translateY(-1px);
+}
+body.mono-dark-home .mono-feste .mono-feste__tasto--chiaro {
+  background: transparent;
+  color: var(--f-crema);
+  border: 1px solid rgba(251, 245, 234, 0.55);
+}
+body.mono-dark-home .mono-feste .mono-feste__tasto--chiaro:hover,
+body.mono-dark-home .mono-feste .mono-feste__tasto--chiaro:focus-visible {
+  background: rgba(251, 245, 234, 0.14);
+  color: var(--f-crema);
+}
+/* ⚠️ `display:inline-block` batte `hidden`: senza questa riga il tasto
+   del telefono si vedrebbe anche quando il numero non c'e'. */
+body.mono-dark-home .mono-feste .mono-feste__tasto[hidden] {
+  display: none;
+}
+
+/* ---- le due colonne del volantino ---- */
+body.mono-dark-home .mono-feste .mono-feste__carta {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(30px, 4vw, 52px) clamp(18px, 5vw, 40px) clamp(10px, 2vw, 18px);
+  display: grid;
+  /* ⚠️ minmax(0, 1fr) e non 1fr: una colonna di griglia non scende sotto
+     il min-content di cio' che ha dentro, e sul telefono veniva larga
+     381 px dentro uno schermo da 375 - la pagina scorreva di lato di
+     25 px. Con lo zero esplicito si accorcia e il lato sparisce. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3.4vw, 46px);
+}
+@media (min-width: 900px) {
+  body.mono-dark-home .mono-feste .mono-feste__carta {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+body.mono-dark-home .mono-feste .mono-feste__colonna {
+  display: grid;
+  /* La colonna e' a sua volta una griglia: senza questi due, i gruppi
+     dentro la seconda colonna si allargavano a 381 px e sbordavano. */
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: clamp(24px, 2.8vw, 36px);
+}
+body.mono-dark-home .mono-feste .feste-gruppo__testa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+body.mono-dark-home .mono-feste .feste-gruppo > .feste-gruppo__nome,
+body.mono-dark-home .mono-feste .feste-gruppo__testa {
+  border-bottom: 2px solid var(--f-oro);
+  padding-bottom: 8px;
+  margin-bottom: clamp(14px, 1.8vw, 20px);
+}
+body.mono-dark-home .mono-feste .feste-gruppo__nome {
+  margin: 0;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: clamp(21px, 2.4vw, 27px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--f-rosso-chiaro);
+}
+body.mono-dark-home .mono-feste .feste-gruppo__coda {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--f-grigio);
+}
+body.mono-dark-home .mono-feste .feste-legenda {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--f-oro-scuro);
+}
+
+/* ---- un blocco: la bolla col prezzo, l'etichetta, i piatti ---- */
+body.mono-dark-home .mono-feste .feste-blocco + .feste-blocco {
+  margin-top: clamp(20px, 2.4vw, 30px);
+}
+body.mono-dark-home .mono-feste .feste-blocco__testa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 12px;
+}
+body.mono-dark-home .mono-feste .feste-bolla {
+  position: relative;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+/* il gancetto della pallina di Natale */
+body.mono-dark-home .mono-feste .feste-bolla::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 9px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--f-oro);
+}
+body.mono-dark-home .mono-feste .feste-bolla--rossa {
+  background: var(--f-rosso-chiaro);
+  color: var(--f-crema);
+}
+body.mono-dark-home .mono-feste .feste-bolla--oro {
+  background: var(--f-oro);
+  color: var(--f-inchiostro);
+}
+body.mono-dark-home .mono-feste .feste-bolla--oro::before {
+  background: #b9873a;
+}
+body.mono-dark-home .mono-feste .feste-blocco__et {
+  font-size: clamp(12px, 1.4vw, 13.5px);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.mono-dark-home .mono-feste .feste-blocco__nota {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--f-grigio);
+}
+body.mono-dark-home .mono-feste .feste-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 clamp(0px, 1.2vw, 12px);
+  display: grid;
+  gap: 10px;
+}
+body.mono-dark-home .mono-feste .feste-voce__riga {
+  display: block;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: clamp(16px, 1.7vw, 17.5px);
+  line-height: 1.25;
+}
+body.mono-dark-home .mono-feste .feste-voce__desc {
+  display: block;
+  margin-top: 1px;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--f-grigio);
+}
+body.mono-dark-home .mono-feste .feste-veg {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--f-verde);
+  white-space: nowrap;
+}
+body.mono-dark-home .mono-feste .feste-stella {
+  color: #b9873a;
+  font-size: 13px;
+}
+body.mono-dark-home .mono-feste .feste-sotto {
+  margin: 14px 0 6px;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--f-rosso-chiaro);
+}
+body.mono-dark-home .mono-feste .feste-griglia {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  /* Due colonne come sul volantino, mai tre: con `auto-fit` a schermo
+     largo diventavano tre e "Prosciutto e formaggio" andava a capo da
+     solo in fondo. Sotto i 360 px di spazio si mette in fila unica. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  max-width: 440px;
+  gap: 5px 16px;
+}
+body.mono-dark-home .mono-feste .feste-griglia li {
+  position: relative;
+  padding-left: 15px;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  line-height: 1.3;
+}
+body.mono-dark-home .mono-feste .feste-griglia li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--f-oro);
+}
+body.mono-dark-home .mono-feste .feste-evidenza {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--f-rosso-chiaro);
+}
+body.mono-dark-home .mono-feste .feste-extra {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding-left: 15px;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 15px;
+}
+body.mono-dark-home .mono-feste .feste-extra__prezzo {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--f-rosso-chiaro);
+}
+body.mono-dark-home .mono-feste .mono-feste__nota {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 5vw, 40px) clamp(22px, 3vw, 34px);
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--f-grigio);
+}
